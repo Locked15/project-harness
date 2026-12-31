@@ -1,3 +1,0 @@
-GLOBAL: scripts/harness_branch/setup.lua
-PLAYER: scripts/harness_branch/watch.lua
-MENU: scripts/harness_branch/check.lua

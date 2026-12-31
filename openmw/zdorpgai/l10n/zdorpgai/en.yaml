@@ -1,6 +1,0 @@
-listening: "..."
-harnessPage: "Harness"
-harnessDescription: "Conversations with characters through Harness."
-voiceGroup: "Voice"
-speechEnabled: "Read character replies aloud"
-speechEnabledDescription: "Turn off generated speech to read replies as subtitles. Other game sounds are unchanged."

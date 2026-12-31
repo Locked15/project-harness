@@ -1,12 +1,7 @@
+//! Shared RPG services. Engine facts, localization and authority belong to the connector.
 pub mod audio;
-pub mod connectors;
-pub mod services;
-pub use connectors::morrowind::dialogue;
+pub mod contract;
 pub mod director;
-pub mod ipc;
 pub mod memory;
 pub mod providers;
-pub mod replay;
-pub mod voice;
-
-pub mod omwse;
+pub mod services;

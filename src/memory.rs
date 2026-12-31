@@ -105,7 +105,7 @@ impl Memory {
     }
 
     /// Only confirmed exchanges in this actor's current save branch, oldest first.
-    pub(crate) fn recent_turns(&self, npc: &str) -> Result<Vec<(String, String)>> {
+    pub fn recent_turns(&self, npc: &str) -> Result<Vec<(String, String)>> {
         let mut stmt = self.db.prepare(
             "SELECT body, reply FROM current_memory WHERE actor=? AND kind='turn' ORDER BY id DESC LIMIT ?",
         )?;

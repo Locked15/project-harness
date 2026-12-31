@@ -1,9 +1,7 @@
-# Project Harness
+# Harness Core
 
-Разговоры с NPC в мире Morrowind через OpenMW. Rust обрабатывает события, а Lua передаёт состояние игры и показывает субтитры. Сценарий запускается без игры, ключей и микрофона.
+Библиотека Rust для социальных взаимодействий в RPG. Управляет доступом к инструментам, памятью, наблюдениями, убеждениями, ролями моделей и обработкой речи. Коннектор отвечает за игровые правила, интерфейс, локализацию и проверку результата в движке.
 
-С установленным стабильным Rust выполните `cargo run --locked -- replay`. При первой сборке Cargo загрузит зависимости. В выводе ожидайте одну команду `SayMp3File` для `demo_merchant` и `pending=0`. Озвучка заменена тишиной. Процесс завершится сам.
+Собери библиотеку через `cargo build --locked` и проверь внешний контракт командой `cargo test --locked --test contract`. Нужны стабильный Rust и компилятор C для встроенной SQLite. Игра и ключи для тестов не требуются.
 
-[Документация Harness](docs/README.md) · [Разговор в игре](docs/operations/voice.md) · [Происхождение кода](docs/reference/origins.md) · [GNU GPL v3](LICENSE)
-
-Основано на Zdo RPG AI Дмитрия Зганяйко. Изменения Project Harness от 31.12.2026 включают Rust-клиент, адаптацию Lua и документацию.
+[Документация Harness](docs/README.md) · [Коннектор OpenMW](https://github.com/Locked15/harness-openmw-connector/tree/develop) · [OMWSE](https://github.com/Locked15/omwse/tree/develop) · [GPL-3.0-only](LICENSE)

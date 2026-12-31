@@ -1,3 +1,0 @@
-GLOBAL: scripts/harness_escort/setup.lua
-PLAYER: scripts/harness_escort/player.lua
-NPC: scripts/harness_escort/observe.lua
