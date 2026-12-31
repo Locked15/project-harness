@@ -42,6 +42,43 @@ fn additive_features_and_future_minor_are_safe() {
 }
 
 struct Fixture;
+#[test]
+fn approach_checks_are_additive_for_an_independent_connector() {
+    use harness_core::services::checks::{Outcome, resolve};
+    use std::time::Duration;
+    let needs = Requirements {
+        major: 1,
+        min_minor: 1,
+        required: &["checks.approach"],
+    };
+    let mut api = current();
+    api.check(needs).unwrap();
+    api.features.remove("checks.approach");
+    assert_eq!(
+        api.check(needs),
+        Err(Incompatible::Missing("checks.approach"))
+    );
+    api.check(REQUIRED).unwrap();
+    let provider = Provider::<Fixture>::new(
+        Profile::parse(include_str!("../profiles/offline.toml")).unwrap(),
+        false,
+    )
+    .unwrap();
+    let timeout = Duration::from_secs(1);
+    assert_eq!(provider.score_argument("example", timeout), Ok(0));
+    let grade = provider
+        .score_approach("request", "example", "visible", timeout)
+        .unwrap();
+    assert_eq!(grade, 0);
+    assert_eq!(
+        resolve(56, grade, &[0, 1, 2, 3, 4, 5], 56),
+        Some(Outcome {
+            chance: 56,
+            modifier: 0,
+            success: true
+        })
+    );
+}
 impl DialogueAdapter for Fixture {
     const DEFAULT_LANGUAGE: &'static str = "en";
     fn character_prompt(name: &str, _: &str) -> Result<String, Error> {
