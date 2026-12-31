@@ -1,7 +1,7 @@
 //! Blocking LiteLLM transport, for the voice worker only.
 use super::{
-    Advisory, Error, Gateway, JSON, MP3, Models, Profile, Response, Role, chat_payload,
-    speech_payload, wav,
+    Advisory, DialogueAdapter, Error, Gateway, JSON, MP3, Models, Profile, Response, Role,
+    chat_payload, speech_payload, wav,
 };
 use reqwest::{
     blocking::{Client as Http, RequestBuilder, multipart},
@@ -271,7 +271,7 @@ impl Client {
         }
         let request = self.post("/v1/audio/transcriptions").multipart(form);
         let text = self.send(request, JSON)?.text("/text")?;
-        if text.len() > 4096 || text.chars().any(char::is_control) || text.contains("[ZDORPG_") {
+        if text.len() > 4096 || text.chars().any(char::is_control) {
             return Err(Error::InvalidResponse);
         }
         Ok(text)
@@ -285,18 +285,13 @@ impl Client {
         self.complete_with_timeout(&turn.payload(&self.models), timeout)
     }
 
-    pub(crate) fn dialogue(
-        &self,
-        system: &str,
-        data: Value,
-        timeout: Duration,
-    ) -> Result<String, Error> {
+    pub fn dialogue(&self, system: &str, data: Value, timeout: Duration) -> Result<String, Error> {
         let body = serde_json::json!({"model":self.models.for_role(Role::Character),"stream":false,"max_tokens":240,
             "messages":[{"role":"system","content":system},{"role":"user","content":data.to_string()}]});
         self.complete_with_timeout(&body, timeout)
     }
 
-    pub(crate) fn player_draft(
+    pub fn player_draft(
         &self,
         system: &str,
         data: Value,
@@ -318,14 +313,14 @@ impl Client {
         chat_text(&value)
     }
 
-    pub(super) fn reply(
+    pub(super) fn reply<A: DialogueAdapter>(
         &self,
         name: &str,
         question: &str,
         history: &[(&str, &str)],
         language: &str,
     ) -> Result<String, Error> {
-        let body = chat_payload(&self.models, name, question, history, language)?;
+        let body = chat_payload::<A>(&self.models, name, question, history, language)?;
         self.complete(&body)
     }
 
@@ -428,8 +423,8 @@ mod tests {
     fn completed_plain_chat_only() {
         use serde_json::json;
         let mut reply =
-            json!({"choices":[{"message":{"content":" Привет "},"finish_reason":"stop"}]});
-        assert_eq!(chat_text(&reply).unwrap(), "Привет");
+            json!({"choices":[{"message":{"content":" fixture "},"finish_reason":"stop"}]});
+        assert_eq!(chat_text(&reply).unwrap(), "fixture");
         reply["choices"][0]["finish_reason"] = json!("length");
         assert!(chat_text(&reply).is_err());
         reply["choices"][0]["finish_reason"] = json!("stop");

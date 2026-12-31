@@ -1,9 +1,0 @@
-[Demo] [ZDORPG_MSG]{"id":1,"type":"StartSessionAck","data":{"sessionId":"ab12cd34"}}
-[Demo] [ZDORPG_MSG]{"id":2,"type":"PlayerAdded","data":{"playerId":"player"}}
-[Demo] [ZDORPG_MSG]{"id":3,"type":"CellChange","data":{"playerId":"player","cellName":"Demo Tavern"}}
-[Demo] [ZDORPG_MSG]{"id":4,"type":"TargetChanged","data":{"playerId":"player","npcId":"demo_merchant"}}
-[Demo] normal unrelated line
-[Demo] [ZDORPG_MSG]{"id":5,"type":"GetNpcInfo","responseTo":1,"data":{"objectId":"demo_merchant","name":"Торговец","race":"dark elf","sex":"male"}}
-[Demo] [ZDORPG_MSG]{"id":6,"type":"GetCharactersWhoHear","responseTo":2,"data":{"characters":[{"characterId":"demo_merchant","distanceMeters":2.5},{"characterId":"demo_witness","distanceMeters":7.5}]}}
-[Demo] [ZDORPG_ACK]2
-[Demo] [ZDORPG_ACK]3

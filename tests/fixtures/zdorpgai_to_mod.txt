@@ -1,4 +1,0 @@
-session:ab12cd34
-{"id":1,"type":"GetNpcInfo","data":{"npcId":"demo_merchant"}}
-{"id":2,"type":"GetCharactersWhoHear","data":{"characterId":"player","maxDistanceMeters":15}}
-{"id":3,"type":"SayMp3File","data":{"npcId":"demo_merchant","mp3Name":"voice_001.mp3","text":"Да, я здесь. Что тебе нужно?","durationSec":2.4}}

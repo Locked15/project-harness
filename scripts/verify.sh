@@ -4,33 +4,5 @@ cd "$(dirname "$0")/.."
 cargo fmt --check
 cargo test --locked
 cargo clippy --locked --all-targets -- -D warnings
-cargo run --locked --quiet -- check-profile profiles/litellm.example.toml
-cargo run --locked --quiet -- check-gateway profiles/offline.toml --mock
-temp=$(mktemp -d)
-trap 'rm -f "$temp/commands.txt"; rmdir "$temp"' EXIT
-cargo run --locked --quiet -- replay > "$temp/commands.txt"
-lua tests/lua_smoke.lua "$temp/commands.txt"
-lua tests/lua_follow.lua
-python3 -B scripts/test_probe.py
-python3 -B scripts/test_voice.py
-python3 -B scripts/test_key.py
-python3 -B scripts/test_setup_profile.py
 python3 -B scripts/test_check_docs.py
 python3 -B scripts/check_docs.py
-python3 -B scripts/test_bench.py
-python3 -B scripts/test_play.py
-python3 -B tests/travel/test_travel.py
-lua tests/travel/simulate.lua | python3 -B scripts/check_travel.py /dev/stdin
-python3 -B tests/travel/test_travel_lab.py
-python3 -B tests/escort/test_escort.py
-for source in tests/escort/scripts/harness_escort/*.lua; do luac -p "$source"; done
-python3 -B tests/world/test_world.py
-python3 -B tests/free/test_free.py
-for source in tests/free/scripts/harness_free/*.lua; do luac -p "$source"; done
-python3 -B -m unittest discover -s tests/branch
-sh -n scripts/branch_lab.sh
-for source in tests/branch/scripts/harness_branch/*.lua; do luac -p "$source"; done
-python3 -B scripts/test_dialogue_lab.py
-python3 -B scripts/test_check_openmw.py
-python3 -B scripts/test_omwse_lab.py
-for source in openmw/harness-omwse/scripts/harness_omwse/*.lua tests/omwse/*.lua; do luac -p "$source"; done

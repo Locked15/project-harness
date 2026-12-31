@@ -1,2 +1,0 @@
-GLOBAL: scripts/harness_world/setup.lua
-PLAYER: scripts/harness_world/observe.lua

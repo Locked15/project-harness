@@ -1,6 +1,0 @@
-listening: "..."
-harnessPage: "Harness"
-harnessDescription: "Разговоры с персонажами через Harness."
-voiceGroup: "Озвучка"
-speechEnabled: "Озвучивать ответы персонажей"
-speechEnabledDescription: "Выключите озвучку, чтобы читать ответы в субтитрах. Остальные звуки игры не изменятся."

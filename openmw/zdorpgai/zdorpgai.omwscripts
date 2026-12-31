@@ -1,3 +1,0 @@
-GLOBAL: scripts/zdorpgai/global.lua
-PLAYER: scripts/zdorpgai/player.lua
-MENU: scripts/zdorpgai/settings.lua
