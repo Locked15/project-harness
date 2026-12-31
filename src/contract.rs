@@ -28,6 +28,7 @@ pub enum Incompatible<'a> {
 
 pub fn current() -> Contract {
     let mut features: BTreeSet<_> = [
+        "checks.approach",
         "dialogue.adapter",
         "memory.checkpoints",
         "social.observations",
@@ -43,7 +44,7 @@ pub fn current() -> Contract {
     }
     Contract {
         major: 1,
-        minor: 0,
+        minor: 1,
         features,
     }
 }
