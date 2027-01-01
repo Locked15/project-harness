@@ -8,3 +8,13 @@ obj/
 config.json
 BuildInfo.g.cs
 .tmp/
+/target/
+/.local/
+.env*
+*.sqlite*
+*.log
+*.wav
+*.mp3
+__pycache__/
+/docs/plans/temp/STATUS.md
+/docs/plans/temp/review-scenarios.md

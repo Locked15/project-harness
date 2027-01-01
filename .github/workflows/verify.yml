@@ -1,0 +1,20 @@
+name: Verify
+on:
+  push:
+    branches: [develop, main, chore/project-bootstrap]
+  pull_request:
+    branches: [develop, main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y lua5.4 libasound2-dev
+      - run: rustup component add clippy rustfmt
+      - run: sh scripts/verify.sh
+      - run: cargo test --locked --features microphone
+      - run: cargo clippy --locked --all-targets --all-features -- -D warnings

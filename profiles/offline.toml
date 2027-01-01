@@ -1,0 +1,9 @@
+mode = "mock"
+
+[models]
+chat = "mock-chat"
+target = "mock-target"
+summary = "mock-summary"
+stt = "mock-stt"
+tts = "mock-tts"
+voice = "mock-voice"

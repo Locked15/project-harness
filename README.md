@@ -1,27 +1,7 @@
-# Zdo RPG AI
+# Harness Core
 
-System to make NPCs in the RPG alive.
+Библиотека Rust для социальных взаимодействий в RPG. Управляет доступом к инструментам, памятью, наблюдениями, убеждениями, ролями моделей и обработкой речи. Коннектор отвечает за игровые правила, интерфейс, локализацию и проверку результата в движке.
 
-![Screenshot](./doc/screenshot.jpg)
+Собери библиотеку через `cargo build --locked` и проверь внешний контракт командой `cargo test --locked --test contract`. Нужны стабильный Rust и компилятор C для встроенной SQLite. Игра и ключи для тестов не требуются.
 
-This is evolution of https://github.com/drzdo/immersive_morrowind_llm_ai
-
-Right now this mod is primarily focused on Morrowind. But I would like to keep it extandable for other games as well.
-
-# Instructions
-
-Server:
-
-```sh
-dotnet run --project src/ZdoRpgAi.Server.Console -- --config .tmp/server-config.yaml
-```
-
-Client:
-
-```sh
-dotnet run --project src/ZdoRpgAi.Client.Console -- --config .tmp/client-config.yaml
-```
-
-Game mods:
-
-- Morrowind OpenMW https://github.com/drzdo/zdo-rpg-ai-openmw-mod
+[Документация Harness](docs/README.md) · [Коннектор OpenMW](https://github.com/Locked15/harness-openmw-connector/tree/develop) · [OMWSE](https://github.com/Locked15/omwse/tree/develop) · [GPL-3.0-only](LICENSE)

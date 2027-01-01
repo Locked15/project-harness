@@ -1,0 +1,18 @@
+mode = "litellm"
+
+[gateway]
+origin = "https://gateway.example.invalid:8443"
+key_file = "~/.config/project-harness/keys/local"
+
+[models]
+chat = "dialogue"
+player_character = "player-dialogue"
+game_master = "argument-review"
+director = "initiative"
+target = "router"
+summary = "summarizer"
+stt = "transcription"
+tts = "speech"
+voice = "voice-id"
+speech_enabled = true
+embed = "lore"
