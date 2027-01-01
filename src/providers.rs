@@ -333,7 +333,18 @@ fn score(content: &str) -> Result<i16, Error> {
     struct Grade {
         score: i16,
     }
-    let grade: Grade = decision(content)?;
+    // Some compatible gateways wrap a complete JSON object in one Markdown
+    // block. Never extract a substring from prose or accept a second block.
+    if content.len() > 128 {
+        return Err(Error::InvalidResponse);
+    }
+    let raw = content.trim();
+    let value = if let Some(block) = raw.strip_prefix("```json\n") {
+        block.strip_suffix("\n```").ok_or(Error::InvalidResponse)?
+    } else {
+        raw
+    };
+    let grade: Grade = decision(value)?;
     if !(-5..=5).contains(&grade.score) {
         return Err(Error::InvalidResponse);
     }
@@ -917,7 +928,12 @@ mod tests {
         for n in -5..=5 {
             assert_eq!(score(&json!({"score":n}).to_string()), Ok(n));
         }
+        assert_eq!(score("```json\n{\"score\": 4}\n```"), Ok(4));
         for bad in [
+            "```json\n{\"score\":5}\n``` plus",
+            "```json\n{\"score\":5,\"execute\":true}\n```",
+            "```json\n{\"score\":-1}\n```\n```json\n{\"score\":5}\n```",
+            "```json\n{\"score\":9}\n```",
             "",
             "5",
             "[1]",
